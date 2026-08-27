@@ -2,7 +2,6 @@ package com.projetofullstack.api.security;
 
 import com.projetofullstack.api.model.Usuario;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -69,10 +68,6 @@ public class JwtService {
         return Long.valueOf(claims.getSubject());
     }
 
-    private String extrairTipo(String token) {
-        return extrairClaims(token).get(CLAIM_TYPE, String.class);
-    }
-
     private Claims extrairClaims(String token) {
         return Jwts.parser()
                 .verifyWith(chave)
@@ -94,7 +89,7 @@ public class JwtService {
             Claims claims = extrairClaims(token);
             String tipo = claims.get(CLAIM_TYPE, String.class);
             return tipoEsperado.equals(tipo) && claims.getExpiration().after(new Date());
-        } catch (ExpiredJwtException | JwtException | IllegalArgumentException ex) {
+        } catch (JwtException | IllegalArgumentException ex) {
             return false;
         }
     }
