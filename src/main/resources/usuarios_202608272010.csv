@@ -1,0 +1,3 @@
+"id","nome","cpf","email","senha","data_nascimento","status","criado_em","atualizado_em"
+1,Maria Silva,"123.456.789-00",maria@example.com,$2b$12$XQ.r1x4hBR17iOGqaaSs8.Jrn6AkXBFLhS.Hp8OBj2sOv214LVmeC,"1995-04-12",ATIVO,"2026-08-27 19:22:38","2026-08-27 19:22:38"
+2,João Souza,"987.654.321-00",joao@example.com,$2b$12$eIX9MbpcpMG2VDpHqljASeii3IHwiSCGbdAzYD0leOJhhmTKeZa.2,"1990-08-25",ATIVO,"2026-08-27 19:22:38","2026-08-27 19:22:38"
